@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="AI Tech Support Telegram bot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8f1fb"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#bg)"/>
+
+  <!-- subtle grid dots -->
+  <g fill="#ffffff" opacity="0.08">
+    <circle cx="60" cy="50" r="3"/><circle cx="140" cy="90" r="2"/><circle cx="580" cy="60" r="3"/>
+    <circle cx="520" cy="300" r="2"/><circle cx="90" cy="300" r="2"/><circle cx="600" cy="180" r="2"/>
+    <circle cx="40" cy="180" r="2"/><circle cx="300" cy="40" r="2"/><circle cx="360" cy="330" r="3"/>
+  </g>
+
+  <!-- incoming question bubble -->
+  <g>
+    <rect x="70" y="80" width="230" height="58" rx="16" fill="#ffffff" opacity="0.92"/>
+    <text x="95" y="116" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="20" font-weight="600" fill="#1e3a8a">Where's Settings?</text>
+    <path d="M84 138 l-14 14 v-24 z" fill="#ffffff" opacity="0.92"/>
+  </g>
+
+  <!-- bot reply bubble -->
+  <g>
+    <rect x="290" y="170" width="280" height="58" rx="16" fill="url(#bubble)"/>
+    <path d="M556 228 l14 14 v-24 z" fill="#e8f1fb"/>
+    <!-- gear icon -->
+    <g transform="translate(322,199)">
+      <circle r="13" fill="none" stroke="#1e3a8a" stroke-width="4"/>
+      <circle r="4" fill="#1e3a8a"/>
+      <g stroke="#1e3a8a" stroke-width="4" stroke-linecap="round">
+        <line x1="0" y1="-13" x2="0" y2="-18"/><line x1="0" y1="13" x2="0" y2="18"/>
+        <line x1="-13" y1="0" x2="-18" y2="0"/><line x1="13" y1="0" x2="18" y2="0"/>
+        <line x1="-9.2" y1="-9.2" x2="-12.7" y2="-12.7"/><line x1="9.2" y1="9.2" x2="12.7" y2="12.7"/>
+        <line x1="-9.2" y1="9.2" x2="-12.7" y2="12.7"/><line x1="9.2" y1="-9.2" x2="12.7" y2="-12.7"/>
+      </g>
+    </g>
+    <text x="352" y="206" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="19" font-weight="600" fill="#1e3a8a">Top right — the</text>
+    <text x="352" y="222" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="14" fill="#3b5b8f">gear icon. Click it!</text>
+  </g>
+
+  <!-- telegram paper plane -->
+  <g transform="translate(520,86) rotate(-15)">
+    <path d="M0 18 L64 0 L38 52 L26 34 L10 44 L16 26 Z" fill="#ffffff" opacity="0.9"/>
+    <path d="M16 26 L64 0 L26 34 L24 46 Z" fill="#cfe4f7"/>
+  </g>
+
+  <!-- title -->
+  <text x="70" y="308" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff">AI Tech Support</text>
+  <text x="70" y="334" font-family="-apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="16" fill="#cfe4f7">@AITeleSupportBot · t.me/AITeleSupportBot</text>
+</svg>
