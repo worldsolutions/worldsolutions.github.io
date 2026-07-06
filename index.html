@@ -1,48 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>My site</title>
-  </head>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuan — Projects</title>
+<meta name="description" content="Personal landing page and project portfolio of Tuan.">
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --border: #e6e6e6;
+    --accent: #2563eb;
+    --tag-bg: #f0f2f5;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.04);
+    --shadow-hover: 0 4px 10px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111214;
+      --surface: #1a1c1f;
+      --text: #ececec;
+      --text-muted: #9a9a9a;
+      --border: #2a2d31;
+      --accent: #60a5fa;
+      --tag-bg: #24272b;
+      --shadow: 0 1px 3px rgba(0,0,0,.4);
+      --shadow-hover: 0 6px 20px rgba(0,0,0,.5);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
-  <body
-    style="
-      align-items: center;
-      display: flex;
-      flex-direction: column;
-      margin: 0;
-      padding: 0;
-      background-color: #36465d;
-      color: #ffffff;
-      font-family: Arial, sans-serif;
-    "
-  >
-    <h1>GitHub Pages</h1>
-    <h2>Welcome to my GitHub Pages site!</h2>
-    <p>
-      Go to my
-      <a
-        href="pgbnx.html"
-        style="font-style: italic; font-size: larger; color: #ffffff"
-        >Home page</a
-      >
-    </p>
-    <h3>Happy Fourth of July, Nathan Vu!</h3>
-    <img
-      src="fireworks.gif"
-      alt="Fourth of July fireworks"
-      width="600"
-      height="400"
-    />
-    <p>
-      Credit:
-      <span style="font-style: italic; font-size: larger"
-        ><a
-          target="_blank"
-          style="color: #ffffff"
-          href="https://bigblueboo.tumblr.com/post/131352972982/fireworks-loading-gif-transparent-version"
-          >charlie.deck.bigblueboo</a
-        ></span
-      >
-    </p>
-  </body>
+  /* Header / intro */
+  header { padding: 96px 0 64px; }
+  .eyebrow {
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  h1 { font-size: clamp(32px, 5vw, 48px); font-weight: 700; letter-spacing: -.02em; }
+  .intro {
+    margin-top: 16px;
+    max-width: 560px;
+    font-size: 18px;
+    color: var(--text-muted);
+  }
+  .links { margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color .2s, color .2s;
+  }
+  .links a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Projects grid */
+  .section-title {
+    font-size: 14px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding-bottom: 96px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .2s ease, box-shadow .2s ease;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .thumb {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--tag-bg), var(--border));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    overflow: hidden;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h2 { font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+  .card p { font-size: 14.5px; color: var(--text-muted); flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--tag-bg);
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .card-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .card:hover .card-link::after { transform: translateX(3px); }
+  .card-link::after {
+    content: "→";
+    display: inline-block;
+    margin-left: 4px;
+    transition: transform .2s;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="container">
+  <p class="eyebrow">Portfolio</p>
+  <h1>Hi, I'm Tuan.</h1>
+  <p class="intro">I build things. This is where I keep my projects — a growing collection of experiments, tools, and ideas.</p>
+  <div class="links">
+    <a href="mailto:altonvu@gmail.com">Email</a>
+    <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</header>
+
+<main class="container">
+  <p class="section-title">Projects</p>
+  <div class="grid">
+
+    <!-- To add a project: copy a card block below, edit the title, description, tags, link, and thumbnail. -->
+
+    <a class="card" href="https://t.me/AITeleSupportBot" target="_blank" rel="noopener">
+      <div class="thumb"><img src="images/ai-tech-support.svg" alt="AI Tech Support bot"></div>
+      <div class="card-body">
+        <h2>AI Tech Support</h2>
+        <p>A Telegram bot that answers technical questions — like finding a login button or locating Settings in a desktop app. Just message <strong>@AITeleSupportBot</strong> from your own Telegram account.</p>
+        <div class="tags">
+          <span class="tag">Telegram Bot</span>
+          <span class="tag">AI</span>
+          <span class="tag">Tech Support</span>
+        </div>
+        <span class="card-link">Chat with the bot</span>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Thumbnail</div>
+      <div class="card-body">
+        <h2>Project Two</h2>
+        <p>Another placeholder project. Swap this text with a real summary when you're ready.</p>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Data</span>
+        </div>
+        <span class="card-link">View project</span>
+      </div>
+    </a>
+
+    <a class="card" href="#" target="_blank" rel="noopener">
+      <div class="thumb">Thumbnail</div>
+      <div class="card-body">
+        <h2>Project Three</h2>
+        <p>A third example card showing how the grid grows. Add as many as you like — the layout adapts.</p>
+        <div class="tags">
+          <span class="tag">Design</span>
+          <span class="tag">HTML/CSS</span>
+        </div>
+        <span class="card-link">View project</span>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <div class="container">© 2026 Tuan · Built by hand, no framework needed.</div>
+</footer>
+
+</body>
 </html>
